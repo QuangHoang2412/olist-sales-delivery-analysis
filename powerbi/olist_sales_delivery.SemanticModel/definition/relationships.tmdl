@@ -1,0 +1,23 @@
+relationship be1b38f0-d189-41d9-bfd7-ad6b062b8621
+	joinOnDateBehavior: datePartOnly
+	fromColumn: fact_orders.purchase_month
+	toColumn: LocalDateTable_64689cd3-1262-420a-ae83-c4684c775cf9.Date
+
+relationship 8eb2e29e-2340-4668-ba69-0039114ea0b9
+	joinOnDateBehavior: datePartOnly
+	fromColumn: fact_orders.delivered_date
+	toColumn: LocalDateTable_e0c767c4-ef0f-4716-b747-4915896a0871.Date
+
+relationship cfe7b109-bcb1-49bd-8704-b47c0deca458
+	joinOnDateBehavior: datePartOnly
+	fromColumn: fact_orders.estimated_date
+	toColumn: LocalDateTable_a9e14d18-f69f-4c9b-8809-b64bacd9b71f.Date
+
+relationship AutoDetected_942b3ba3-28d4-47d0-b26e-c4b62a566c30
+	fromColumn: fact_order_items.order_id
+	toColumn: fact_orders.order_id
+
+relationship c04d7099-8cfc-868c-093d-e59b090fe8d8
+	fromColumn: fact_orders.purchase_date
+	toColumn: DimDate.Date
+

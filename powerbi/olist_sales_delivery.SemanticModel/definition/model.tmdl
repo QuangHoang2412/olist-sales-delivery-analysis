@@ -1,0 +1,26 @@
+model Model
+	culture: en-US
+	defaultPowerBIDataSourceVersion: powerBI_V3
+	sourceQueryCulture: en-US
+	valueFilterBehavior: independent
+	dataAccessOptions
+		legacyRedirects
+		returnErrorValuesAsNull
+
+annotation __PBI_TimeIntelligenceEnabled = 1
+
+annotation PBI_QueryOrder = ["fact_order_items","fact_orders","_Measures"]
+
+annotation PBI_ProTooling = ["DevMode"]
+
+ref table fact_order_items
+ref table fact_orders
+ref table DateTableTemplate_16249bcf-a3bb-43bc-93e4-c9abaf263032
+ref table LocalDateTable_64689cd3-1262-420a-ae83-c4684c775cf9
+ref table LocalDateTable_e0c767c4-ef0f-4716-b747-4915896a0871
+ref table LocalDateTable_a9e14d18-f69f-4c9b-8809-b64bacd9b71f
+ref table DimDate
+ref table _Measures
+
+ref cultureInfo en-US
+

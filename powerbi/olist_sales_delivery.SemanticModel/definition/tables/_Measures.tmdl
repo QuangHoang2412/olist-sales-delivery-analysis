@@ -1,0 +1,65 @@
+table _Measures
+	lineageTag: bc74f841-918c-4d40-947c-9843c1fa724e
+
+	measure 'Total Revenue' = SUM ( fact_orders[order_value] )
+		formatString: #,0
+		lineageTag: 86a35653-efb7-4254-a28a-5542073d9ae6
+
+	measure 'Total Orders' = COUNTROWS ( fact_orders )
+		formatString: #,0
+		lineageTag: 687beed7-fdfe-4fc1-8f58-7864f43cf528
+
+	measure AOV = DIVIDE ( [Total Revenue], [Total Orders] )
+		formatString: #,0.00
+		lineageTag: 6c3ab067-ea2e-4ed2-baf9-2a9d29b5418c
+
+	measure 'Late Rate' = AVERAGE ( fact_orders[is_late] )
+		formatString: 0.0%;-0.0%;0.0%
+		lineageTag: 876c28cd-a6d3-4cd6-956d-0d152890f9c2
+
+	measure 'Avg Review Score' = AVERAGE ( fact_orders[review_score] )
+		formatString: 0.00
+		lineageTag: 0f9b6a98-f761-438d-8fa3-02190023f8f8
+
+	measure 'Negative Review Rate' = AVERAGE ( fact_orders[is_negative_review] )
+		formatString: 0.0%;-0.0%;0.0%
+		lineageTag: f11d2bac-6ee8-4b92-9e03-a870336142fc
+
+	measure 'Item Revenue' = SUM ( fact_order_items[price] )
+		formatString: #,0
+		lineageTag: db46608a-cb08-44ff-9965-c6eac2462f2b
+
+	measure '% of Orders' = DIVIDE ( [Total Orders], CALCULATE ( [Total Orders], REMOVEFILTERS ( fact_orders[value_band] ) ) )
+		formatString: 0.0%;-0.0%;0.0%
+		lineageTag: 594816f9-1f3a-47d5-a38c-baaf8da1ab61
+
+	measure '% of Revenue' = DIVIDE ( [Total Revenue], CALCULATE ( [Total Revenue], REMOVEFILTERS ( fact_orders[value_band] ) ) )
+		formatString: 0.0%;-0.0%;0.0%
+		lineageTag: 2bfbaca8-0e47-4eb0-b58e-b184c2755773
+
+	measure 'Avg Days Late' = AVERAGEX ( FILTER ( fact_orders, fact_orders[is_late] = 1 ), fact_orders[days_late] )
+		formatString: 0.0
+		lineageTag: c199bd8a-3594-4a09-a69e-a254d305b3d0
+
+	measure 'Late Rate (500+ orders)' = IF ( [Total Orders] >= 500, [Late Rate] )
+		formatString: 0.0%;-0.0%;0.0%
+		lineageTag: da01585d-2a54-4d66-a87e-ff4042cbad46
+
+	measure 'Late Rate Color' = IF ( [Late Rate] > CALCULATE ( [Late Rate], REMOVEFILTERS ( fact_orders[customer_state] ) ), "#E4572E", "#1F4E79" )
+		lineageTag: addc9694-78ab-4e2e-abc4-6456f5344c99
+
+	measure 'Delay Color' = IF ( SELECTEDVALUE ( fact_orders[delay_bucket] ) = "On time", "#1F4E79", "#E4572E" )
+		lineageTag: 7fee73e1-511e-4635-89c5-caaacdbfc0f5
+
+	partition _Measures = m
+		mode: import
+		source =
+				let
+				    Source = Table.FromRows(Json.Document(Binary.Decompress(Binary.FromText("i44FAA==", BinaryEncoding.Base64), Compression.Deflate)), let _t = ((type nullable text) meta [Serialized.Text = true]) in type table [Column1 = _t]),
+				    #"Changed Type" = Table.TransformColumnTypes(Source,{{"Column1", type text}}),
+				    #"Removed Columns" = Table.RemoveColumns(#"Changed Type",{"Column1"})
+				in
+				    #"Removed Columns"
+
+	annotation PBI_ResultType = Table
+

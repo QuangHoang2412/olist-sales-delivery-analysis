@@ -1,0 +1,128 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
+  "name": "p2takeaways00000007",
+  "position": {
+    "x": 972,
+    "y": 688,
+    "z": 6000,
+    "height": 376,
+    "width": 924,
+    "tabOrder": 6000
+  },
+  "visual": {
+    "visualType": "textbox",
+    "objects": {
+      "general": [
+        {
+          "properties": {
+            "paragraphs": [
+              {
+                "textRuns": [
+                  {
+                    "value": "Key takeaways",
+                    "textStyle": {
+                      "fontWeight": "bold",
+                      "fontSize": "18pt",
+                      "color": "#1d2433"
+                    }
+                  }
+                ]
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": " ",
+                    "textStyle": {
+                      "fontSize": "14pt",
+                      "color": "#1d2433"
+                    }
+                  }
+                ]
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": "• Revenue is concentrated in high-value orders. ",
+                    "textStyle": {
+                      "fontWeight": "bold",
+                      "fontSize": "14pt",
+                      "color": "#1f4e79"
+                    }
+                  },
+                  {
+                    "value": "Orders above BRL 200 are about 15% of orders but bring in about half of revenue, so problems with these orders hit revenue hardest.",
+                    "textStyle": {
+                      "fontSize": "14pt",
+                      "color": "#1d2433"
+                    }
+                  }
+                ]
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": " ",
+                    "textStyle": {
+                      "fontSize": "14pt",
+                      "color": "#1d2433"
+                    }
+                  }
+                ]
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": "• Category demand is similar across Brazil. ",
+                    "textStyle": {
+                      "fontWeight": "bold",
+                      "fontSize": "14pt",
+                      "color": "#1f4e79"
+                    }
+                  },
+                  {
+                    "value": "health_beauty ranks in the top 3 categories in 23 of 27 states and watches_gifts in 21; São Paulo and Rio Grande do Sul are led by bed_bath_table instead.",
+                    "textStyle": {
+                      "fontSize": "14pt",
+                      "color": "#1d2433"
+                    }
+                  }
+                ]
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": " ",
+                    "textStyle": {
+                      "fontSize": "14pt",
+                      "color": "#1d2433"
+                    }
+                  }
+                ]
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": "• Demand is concentrated in the Southeast. ",
+                    "textStyle": {
+                      "fontWeight": "bold",
+                      "fontSize": "14pt",
+                      "color": "#1f4e79"
+                    }
+                  },
+                  {
+                    "value": "São Paulo alone accounts for about 42% of delivered orders, and São Paulo, Rio de Janeiro and Minas Gerais together for about two thirds.",
+                    "textStyle": {
+                      "fontSize": "14pt",
+                      "color": "#1d2433"
+                    }
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

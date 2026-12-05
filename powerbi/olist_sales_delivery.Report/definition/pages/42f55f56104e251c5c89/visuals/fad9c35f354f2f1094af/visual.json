@@ -1,0 +1,128 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
+  "name": "fad9c35f354f2f1094af",
+  "position": {
+    "x": 1278,
+    "y": 640,
+    "z": 9000,
+    "height": 424,
+    "width": 618,
+    "tabOrder": 9000
+  },
+  "visual": {
+    "visualType": "textbox",
+    "objects": {
+      "general": [
+        {
+          "properties": {
+            "paragraphs": [
+              {
+                "textRuns": [
+                  {
+                    "value": "Key takeaways",
+                    "textStyle": {
+                      "fontWeight": "bold",
+                      "fontSize": "18pt",
+                      "color": "#1D2433"
+                    }
+                  }
+                ]
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": " ",
+                    "textStyle": {
+                      "fontSize": "14pt",
+                      "color": "#1D2433"
+                    }
+                  }
+                ]
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": "• Growth is slowing. ",
+                    "textStyle": {
+                      "fontWeight": "bold",
+                      "fontSize": "14pt",
+                      "color": "#1F4E79"
+                    }
+                  },
+                  {
+                    "value": "Revenue more than doubled year on year (Jan–Aug 2018 vs Jan–Aug 2017: +141%), but monthly revenue has stayed flat at around BRL 0.83–0.98M since January 2018.",
+                    "textStyle": {
+                      "fontSize": "14pt",
+                      "color": "#1D2433"
+                    }
+                  }
+                ]
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": " ",
+                    "textStyle": {
+                      "fontSize": "14pt",
+                      "color": "#1D2433"
+                    }
+                  }
+                ]
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": "• Delivery problems cluster in a few months. ",
+                    "textStyle": {
+                      "fontWeight": "bold",
+                      "fontSize": "14pt",
+                      "color": "#1F4E79"
+                    }
+                  },
+                  {
+                    "value": "November 2017, February 2018 and March 2018 account for 22% of orders but 48% of all late deliveries.",
+                    "textStyle": {
+                      "fontSize": "14pt",
+                      "color": "#1D2433"
+                    }
+                  }
+                ]
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": " ",
+                    "textStyle": {
+                      "fontSize": "14pt",
+                      "color": "#1D2433"
+                    }
+                  }
+                ]
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": "• Late delivery is associated with much lower satisfaction. ",
+                    "textStyle": {
+                      "fontWeight": "bold",
+                      "fontSize": "14pt",
+                      "color": "#1F4E79"
+                    }
+                  },
+                  {
+                    "value": "Late orders average 2.27/5 in reviews versus 4.29/5 for on-time orders, and more than two thirds of orders delayed by over 3 days receive a 1–2 star review.",
+                    "textStyle": {
+                      "fontSize": "14pt",
+                      "color": "#1D2433"
+                    }
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

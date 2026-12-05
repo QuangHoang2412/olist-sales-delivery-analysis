@@ -1,0 +1,7 @@
+# Power BI local files
+**/.pbi/localSettings.json
+**/.pbi/cache.abf
+*.pbix
+
+# Raw data (download from Kaggle)
+*.csv

@@ -1,0 +1,187 @@
+table fact_orders
+	lineageTag: b24a8214-70e9-481a-8049-3ee1d9a9d976
+
+	column order_id
+		dataType: string
+		lineageTag: e6fadad0-0731-4af8-8148-3f1e3ba07473
+		summarizeBy: none
+		sourceColumn: order_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column customer_unique_id
+		dataType: string
+		lineageTag: 93cf1d67-4bda-4abc-a8f0-a98a9c2d265a
+		summarizeBy: none
+		sourceColumn: customer_unique_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column customer_state
+		dataType: string
+		lineageTag: c1018ac2-b3c8-4abd-9e4a-be16f1e28964
+		summarizeBy: none
+		sourceColumn: customer_state
+
+		annotation SummarizationSetBy = Automatic
+
+	column purchase_date
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 97d73ddf-7f61-4d35-9713-ab7a13d8dce3
+		summarizeBy: none
+		sourceColumn: purchase_date
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column purchase_month
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: f87d1617-dbcf-4d5f-b544-ed9c5e272b86
+		summarizeBy: none
+		sourceColumn: purchase_month
+
+		variation Variation
+			isDefault
+			relationship: be1b38f0-d189-41d9-bfd7-ad6b062b8621
+			defaultHierarchy: LocalDateTable_64689cd3-1262-420a-ae83-c4684c775cf9.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column delivered_date
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: e1c309ee-a991-45cc-a4c1-25525de1205c
+		summarizeBy: none
+		sourceColumn: delivered_date
+
+		variation Variation
+			isDefault
+			relationship: 8eb2e29e-2340-4668-ba69-0039114ea0b9
+			defaultHierarchy: LocalDateTable_e0c767c4-ef0f-4716-b747-4915896a0871.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column estimated_date
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 3e1285ff-05c7-4432-bdeb-fe63797be08f
+		summarizeBy: none
+		sourceColumn: estimated_date
+
+		variation Variation
+			isDefault
+			relationship: cfe7b109-bcb1-49bd-8704-b47c0deca458
+			defaultHierarchy: LocalDateTable_a9e14d18-f69f-4c9b-8809-b64bacd9b71f.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column n_items
+		dataType: int64
+		formatString: 0
+		lineageTag: 11f3e298-9230-4e63-8722-3d5c4be6f8c0
+		summarizeBy: sum
+		sourceColumn: n_items
+
+		annotation SummarizationSetBy = Automatic
+
+	column order_value
+		dataType: double
+		lineageTag: 41678b3f-08f5-4bd3-ad3b-5eca83f41b2c
+		summarizeBy: sum
+		sourceColumn: order_value
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column freight_value
+		dataType: double
+		lineageTag: 1943ffa6-bd34-4742-a03c-9b48d639b852
+		summarizeBy: sum
+		sourceColumn: freight_value
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column value_band
+		dataType: string
+		lineageTag: b35ffab1-f8ab-4601-9f27-f357a001b9ec
+		summarizeBy: none
+		sourceColumn: value_band
+
+		annotation SummarizationSetBy = Automatic
+
+	column days_late
+		dataType: int64
+		formatString: 0
+		lineageTag: 2fcf32d8-ea73-49de-9f8c-588f0473ce77
+		summarizeBy: sum
+		sourceColumn: days_late
+
+		annotation SummarizationSetBy = Automatic
+
+	column is_late
+		dataType: int64
+		formatString: 0
+		lineageTag: 32a75b2d-9971-4125-85a7-2e6c0fb1b70b
+		summarizeBy: sum
+		sourceColumn: is_late
+
+		annotation SummarizationSetBy = Automatic
+
+	column delay_bucket
+		dataType: string
+		lineageTag: db0da68b-82d8-45b9-b8ef-3eb347cf8c78
+		summarizeBy: none
+		sourceColumn: delay_bucket
+		sortByColumn: delay_bucket_order
+
+		annotation SummarizationSetBy = Automatic
+
+	column review_score
+		dataType: double
+		lineageTag: 6447052b-db1b-4b62-9d5c-912a4f0c7772
+		summarizeBy: sum
+		sourceColumn: review_score
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column is_negative_review
+		dataType: int64
+		formatString: 0
+		lineageTag: d64e6145-441f-44ba-8279-3adae57b03e0
+		summarizeBy: sum
+		sourceColumn: is_negative_review
+
+		annotation SummarizationSetBy = Automatic
+
+	column delay_bucket_order = SWITCH ( TRUE (), ISBLANK ( fact_orders[days_late] ), 6, fact_orders[days_late] <= 0, 1, fact_orders[days_late] <= 3, 2, fact_orders[days_late] <= 7, 3, fact_orders[days_late] <= 14, 4, 5 )
+		formatString: 0
+		lineageTag: a99cc51e-91b3-4447-b882-677f037b5364
+		summarizeBy: none
+
+	partition fact_orders = m
+		mode: import
+		source =
+				let
+				    Source = PostgreSQL.Database("localhost", "olist"),
+				    clean_fact_orders = Source{[Schema="clean",Item="fact_orders"]}[Data]
+				in
+				    clean_fact_orders
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

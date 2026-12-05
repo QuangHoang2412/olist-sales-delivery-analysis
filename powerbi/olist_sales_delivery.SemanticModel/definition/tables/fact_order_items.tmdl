@@ -1,0 +1,85 @@
+table fact_order_items
+	lineageTag: f2d12db4-13d7-4480-86fe-a8f38b912cfd
+
+	column order_id
+		dataType: string
+		lineageTag: c530fca4-ec7f-4a50-8021-4a7826665e9c
+		summarizeBy: none
+		sourceColumn: order_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column order_item_id
+		dataType: int64
+		formatString: 0
+		lineageTag: ce273621-e157-4099-bff1-a612694ea95e
+		summarizeBy: sum
+		sourceColumn: order_item_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column product_id
+		dataType: string
+		lineageTag: 13628855-fce5-4c6d-8226-f0e805fb9053
+		summarizeBy: none
+		sourceColumn: product_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column seller_id
+		dataType: string
+		lineageTag: 14adca05-f182-4f08-9139-05f99a1a472e
+		summarizeBy: none
+		sourceColumn: seller_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column seller_state
+		dataType: string
+		lineageTag: 767fdf64-d920-4be4-a536-acdf08a6d153
+		summarizeBy: none
+		sourceColumn: seller_state
+
+		annotation SummarizationSetBy = Automatic
+
+	column category
+		dataType: string
+		lineageTag: 5d1d6497-ea18-4c46-a394-12f889a6c85f
+		summarizeBy: none
+		sourceColumn: category
+
+		annotation SummarizationSetBy = Automatic
+
+	column price
+		dataType: double
+		lineageTag: 8e6cad63-ded4-4a38-987d-7481e041b5f6
+		summarizeBy: sum
+		sourceColumn: price
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column freight_value
+		dataType: double
+		lineageTag: 989a5422-5b32-4033-807f-37393cbdac9f
+		summarizeBy: sum
+		sourceColumn: freight_value
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	partition fact_order_items = m
+		mode: import
+		source =
+				let
+				    Source = PostgreSQL.Database("localhost", "olist"),
+				    clean_fact_order_items = Source{[Schema="clean",Item="fact_order_items"]}[Data]
+				in
+				    clean_fact_order_items
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

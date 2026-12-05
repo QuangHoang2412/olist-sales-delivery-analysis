@@ -1,0 +1,64 @@
+table DimDate
+	lineageTag: ff0bde23-5507-4a7e-bf58-8304c62bc0c2
+	dataCategory: Time
+
+	column Date
+		isKey
+		formatString: General Date
+		lineageTag: 70ea0127-bb06-42d0-860c-15421cae660f
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Date]
+
+		annotation SummarizationSetBy = Automatic
+
+	column Year
+		formatString: 0
+		lineageTag: 539daac5-2e24-4440-b881-42eccb62fcbb
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Year]
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Month No'
+		formatString: 0
+		lineageTag: a5eeeee3-de89-4f3a-a09f-65bc0aa5a733
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Month No]
+
+		annotation SummarizationSetBy = Automatic
+
+	column Month
+		lineageTag: f2344241-034b-4518-9921-44fffe65e878
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Month]
+		sortByColumn: 'Year Month'
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Year Month'
+		formatString: 0
+		lineageTag: 66589628-62f6-4fc0-80ce-e8d95d887b99
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Year Month]
+
+		annotation SummarizationSetBy = Automatic
+
+	partition DimDate = calculated
+		mode: import
+		source =
+				
+				ADDCOLUMNS (
+				    CALENDAR ( DATE ( 2016, 9, 1 ), DATE ( 2018, 12, 31 ) ),
+				    "Year",       YEAR ( [Date] ),
+				    "Month No",   MONTH ( [Date] ),
+				    "Month",      FORMAT ( [Date], "MMM yyyy" ),
+				    "Year Month", YEAR ( [Date] ) * 100 + MONTH ( [Date] )
+				)
+
+	annotation PBI_Id = 013ad14bb1574880bf2381244b56c370
+

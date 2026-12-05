@@ -1,0 +1,156 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
+  "name": "p3takeaways00000009",
+  "position": {
+    "x": 972,
+    "y": 680,
+    "z": 8,
+    "height": 384,
+    "width": 924,
+    "tabOrder": 8
+  },
+  "visual": {
+    "visualType": "textbox",
+    "objects": {
+      "general": [
+        {
+          "properties": {
+            "paragraphs": [
+              {
+                "textRuns": [
+                  {
+                    "value": "Key takeaways",
+                    "textStyle": {
+                      "fontWeight": "bold",
+                      "fontSize": "15pt",
+                      "color": "#1D2433"
+                    }
+                  }
+                ]
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": "• Customers tolerate short delays, not long ones. ",
+                    "textStyle": {
+                      "fontWeight": "bold",
+                      "fontSize": "12pt",
+                      "color": "#1F4E79"
+                    }
+                  },
+                  {
+                    "value": "The share of 1–2 star reviews rises from 32% for orders 1–3 days late to 68% at 4–7 days and about 80% beyond a week.",
+                    "textStyle": {
+                      "fontSize": "12pt",
+                      "color": "#1D2433"
+                    }
+                  }
+                ]
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": "• Delays are concentrated geographically. ",
+                    "textStyle": {
+                      "fontWeight": "bold",
+                      "fontSize": "12pt",
+                      "color": "#1F4E79"
+                    }
+                  },
+                  {
+                    "value": "North-eastern states and Rio de Janeiro have late rates two to three times São Paulo’s.",
+                    "textStyle": {
+                      "fontSize": "12pt",
+                      "color": "#1D2433"
+                    }
+                  }
+                ]
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": " ",
+                    "textStyle": {
+                      "fontSize": "12pt",
+                      "color": "#1D2433"
+                    }
+                  }
+                ]
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": "Recommendations",
+                    "textStyle": {
+                      "fontWeight": "bold",
+                      "fontSize": "15pt",
+                      "color": "#1D2433"
+                    }
+                  }
+                ]
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": "1. Fix the worst routes first. ",
+                    "textStyle": {
+                      "fontWeight": "bold",
+                      "fontSize": "12pt",
+                      "color": "#1F4E79"
+                    }
+                  },
+                  {
+                    "value": "Review carrier performance to Rio de Janeiro and the North-East; matching São Paulo’s late rate in RJ alone would mean about 940 fewer late orders.",
+                    "textStyle": {
+                      "fontSize": "12pt",
+                      "color": "#1D2433"
+                    }
+                  }
+                ]
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": "2. Act before the 3-day threshold. ",
+                    "textStyle": {
+                      "fontWeight": "bold",
+                      "fontSize": "12pt",
+                      "color": "#1F4E79"
+                    }
+                  },
+                  {
+                    "value": "Flag orders likely to arrive more than 3 days late and contact customers proactively.",
+                    "textStyle": {
+                      "fontSize": "12pt",
+                      "color": "#1D2433"
+                    }
+                  }
+                ]
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": "3. Plan capacity for peaks. ",
+                    "textStyle": {
+                      "fontWeight": "bold",
+                      "fontSize": "12pt",
+                      "color": "#1F4E79"
+                    }
+                  },
+                  {
+                    "value": "Prepare delivery capacity ahead of Black Friday, when late rates spiked in 2017.",
+                    "textStyle": {
+                      "fontSize": "12pt",
+                      "color": "#1D2433"
+                    }
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

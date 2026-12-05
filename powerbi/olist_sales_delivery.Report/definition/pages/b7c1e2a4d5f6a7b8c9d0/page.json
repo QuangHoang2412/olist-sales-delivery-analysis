@@ -1,0 +1,15 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/page/2.1.0/schema.json",
+  "name": "b7c1e2a4d5f6a7b8c9d0",
+  "displayName": "Sales Mix",
+  "displayOption": "FitToPage",
+  "height": 1080,
+  "width": 1920,
+  "visualInteractions": [
+    {
+      "source": "p2slicerstate0000003",
+      "target": "p2barstate0000000005",
+      "type": "NoFilter"
+    }
+  ]
+}
