@@ -87,8 +87,8 @@ Kaggle CSVs ─► PostgreSQL (raw schema) ─► data quality checks ─► SQL
 │   ├── 02_load_data.sql            # \copy from CSV (run in psql)
 │   ├── 03_check_load.sql           # row-count validation
 │   ├── 04_analysis_q1_q5.sql       # analysis queries
-│   ├── 06_create_clean_views.sql   # business-ready views for Power BI
-│   └── 07_check_clean_views.sql    # reconciliation checks
+│   ├── 05_create_clean_views.sql   # business-ready views for Power BI
+│   └── 06_check_clean_views.sql    # reconciliation checks
 ├── powerbi/
 │   └── olist_sales_delivery.pbip   # Power BI project (report + semantic model as text files)
 └── images/                         # dashboard screenshots
@@ -98,7 +98,7 @@ Kaggle CSVs ─► PostgreSQL (raw schema) ─► data quality checks ─► SQL
 1. Install PostgreSQL and create a database `olist`.
 2. Download the dataset from Kaggle.
 3. Run `sql/01` in a SQL client, then `sql/02` in `psql` (update the file path), then `sql/03` to validate.
-4. Run `sql/06` to create the clean views and `sql/07` to check them.
+4. Run `sql/05` to create the clean views and `sql/06` to check them.
 5. Open `powerbi/olist_sales_delivery.pbip` in Power BI Desktop and refresh with your PostgreSQL credentials.
 
 ---

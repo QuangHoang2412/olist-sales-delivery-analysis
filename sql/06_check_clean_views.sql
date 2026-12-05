@@ -1,5 +1,5 @@
 -- =====================================================================
--- 07_check_clean_views.sql
+-- 06_check_clean_views.sql
 -- Purpose : Reconcile the clean views with numbers already verified.
 -- Expected: every "diff" column = 0.
 -- =====================================================================

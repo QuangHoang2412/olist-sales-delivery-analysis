@@ -1,5 +1,5 @@
 -- =====================================================================
--- 06_create_clean_views.sql
+-- 05_create_clean_views.sql
 -- Purpose : Business-ready views for Power BI. All KPI definitions live here,
 --           so every dashboard number uses the same rules.
 -- Rules   : - Only delivered orders (order_status = 'delivered')
