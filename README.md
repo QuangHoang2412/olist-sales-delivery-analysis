@@ -102,4 +102,4 @@ Kaggle CSVs ─► PostgreSQL (raw schema) ─► data quality checks ─► SQL
 5. Open `powerbi/olist_sales_delivery.pbip` in Power BI Desktop and refresh with your PostgreSQL credentials.
 
 ---
-**Author:** Quang Hoang Cong Minh · MSc Information Management, KU Leuven · [LinkedIn](https://www.linkedin.com/in/quang-hoang-cong-minh) · [Portfolio](https://quanghoang2412.notion.site/42d16e247c9d818ca8bfeee273e96a4e)
+**Author:** Hoang Cong Minh Quang · MSc Information Management, KU Leuven · [LinkedIn](https://www.linkedin.com/in/quang-hoang-cong-minh) · [Portfolio](https://quanghoang2412.notion.site/42d16e247c9d818ca8bfeee273e96a4e)
